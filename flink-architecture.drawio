@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" version="21.0.0">
+  <diagram id="flink-architecture" name="Flink Architecture">
+    <mxGraphModel dx="1600" dy="1400" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="legend" value="&lt;b&gt;Apache Flink Architecture&lt;/b&gt;&lt;br&gt;&lt;br&gt;Components:&lt;br&gt;Blue = API Layer&lt;br&gt;Green = JobManager&lt;br&gt;Orange = TaskManager&lt;br&gt;Purple = Storage" style="text;html=1;strokeColor=#8E8E93;fillColor=#F2F2F7;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;fontSize=11;fontFamily=Helvetica;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="180" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="client-container" value="Client / API Layer" style="swimlane;horizontal=1;startSize=30;fillColor=#F2F2F7;strokeColor=#8E8E93;rounded=1;fontSize=14;fontStyle=1;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="260" y="40" width="700" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="user-program" value="User Program&lt;br&gt;(main)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="client-container">
+          <mxGeometry x="40" y="50" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="datastream-api" value="DataStream API&lt;br&gt;(StreamExecutionEnv)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="client-container">
+          <mxGeometry x="260" y="50" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="table-api" value="Table API / SQL&lt;br&gt;(TableEnvironment)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="client-container">
+          <mxGeometry x="480" y="50" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="jm-container" value="JobManager (Master)" style="swimlane;horizontal=1;startSize=30;fillColor=#d5e8d4;strokeColor=#82b366;rounded=1;fontSize=14;fontStyle=1;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="260" y="200" width="700" height="280" as="geometry"/>
+        </mxCell>
+        <mxCell id="dispatcher" value="Dispatcher&lt;br&gt;(REST API)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="jm-container">
+          <mxGeometry x="40" y="50" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource-manager" value="ResourceManager&lt;br&gt;(Slot Management)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="jm-container">
+          <mxGeometry x="260" y="50" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="job-master" value="JobMaster&lt;br&gt;(Job Coordination)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="jm-container">
+          <mxGeometry x="480" y="50" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="scheduler" value="Scheduler&lt;br&gt;(Default/Adaptive)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="jm-container">
+          <mxGeometry x="150" y="160" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="checkpoint-coord" value="CheckpointCoordinator&lt;br&gt;(Exactly-Once)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="jm-container">
+          <mxGeometry x="370" y="160" width="180" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="tm-container" value="TaskManager (Worker)" style="swimlane;horizontal=1;startSize=30;fillColor=#ffe6cc;strokeColor=#d79b00;rounded=1;fontSize=14;fontStyle=1;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="260" y="520" width="700" height="280" as="geometry"/>
+        </mxCell>
+        <mxCell id="task-executor-1" value="TaskExecutor 1&lt;br&gt;(JVM Process)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="tm-container">
+          <mxGeometry x="40" y="50" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="task-executor-2" value="TaskExecutor 2&lt;br&gt;(JVM Process)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="tm-container">
+          <mxGeometry x="260" y="50" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="task-executor-n" value="TaskExecutor N&lt;br&gt;(JVM Process)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="tm-container">
+          <mxGeometry x="480" y="50" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="task-slots" value="Task Slots&lt;br&gt;(Parallel Tasks)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="tm-container">
+          <mxGeometry x="150" y="160" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="state-backend" value="State Backend&lt;br&gt;(RocksDB/Heap)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="tm-container">
+          <mxGeometry x="370" y="160" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="network-stack" value="Network Stack&lt;br&gt;(Shuffle)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="tm-container">
+          <mxGeometry x="260" y="160" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="storage-container" value="Storage / External Systems" style="swimlane;horizontal=1;startSize=30;fillColor=#e1d5e7;strokeColor=#9673a6;rounded=1;fontSize=14;fontStyle=1;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="260" y="840" width="700" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="checkpoint-storage" value="Checkpoint Storage&lt;br&gt;(HDFS/S3/GCS)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="storage-container">
+          <mxGeometry x="40" y="40" width="160" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="state-store" value="State Store&lt;br&gt;(RocksDB Files)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="storage-container">
+          <mxGeometry x="260" y="40" width="160" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="external-systems" value="External Systems&lt;br&gt;(Kafka/JDBC/...)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="storage-container">
+          <mxGeometry x="480" y="40" width="160" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge-user-datastream" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=0;html=1;exitX=1;exitY=0.5;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;endArrow=classic;strokeColor=#6c8ebf;" edge="1" parent="1" source="user-program" target="datastream-api">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge-user-table" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=0;html=1;exitX=1;exitY=0.5;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;endArrow=classic;strokeColor=#6c8ebf;dashed=1;" edge="1" parent="1" source="datastream-api" target="table-api">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge-api-dispatcher" value="Submit JobGraph" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=0;html=1;exitX=0.5;exitY=1;exitPerimeter=1;entryX=0.5;entryY=0;entryPerimeter=1;endArrow=classic;strokeColor=#82b366;labelBackgroundColor=#ffffff;fontSize=10;" edge="1" parent="1" source="user-program" target="dispatcher">
+          <mxGeometry x="0.2" y="10" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="380" y="180"/>
+              <mxPoint x="380" y="180"/>
+            </Array>
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-dispatcher-jm" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=0;html=1;exitX=1;exitY=0.5;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;endArrow=classic;strokeColor=#82b366;" edge="1" parent="1" source="dispatcher" target="job-master">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="280"/>
+              <mxPoint x="520" y="280"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-jm-scheduler" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=0;html=1;exitX=0.5;exitY=1;exitPerimeter=1;entryX=0.5;entryY=0;entryPerimeter=1;endArrow=classic;strokeColor=#82b366;" edge="1" parent="1" source="job-master" target="scheduler">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="820" y="330"/>
+              <mxPoint x="490" y="330"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-jm-checkpoint" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=0;html=1;exitX=0.5;exitY=1;exitPerimeter=1;entryX=0.5;entryY=0;entryPerimeter=1;endArrow=classic;strokeColor=#82b366;" edge="1" parent="1" source="job-master" target="checkpoint-coord">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge-scheduler-rm" value="Request Slots" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=0;html=1;exitX=0;exitY=0.5;exitPerimeter=1;entryX=0.5;entryY=1;entryPerimeter=1;endArrow=classic;strokeColor=#82b366;labelBackgroundColor=#ffffff;fontSize=10;" edge="1" parent="1" source="scheduler" target="resource-manager">
+          <mxGeometry x="-0.3" y="10" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="400" y="390"/>
+              <mxPoint x="600" y="390"/>
+              <mxPoint x="600" y="310"/>
+            </Array>
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-rm-te1" value="Allocate Slots" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=0;html=1;exitX=0.5;exitY=1;exitPerimeter=1;entryX=0.5;entryY=0;entryPerimeter=1;endArrow=classic;strokeColor=#d79b00;labelBackgroundColor=#ffffff;fontSize=10;" edge="1" parent="1" source="resource-manager" target="task-executor-1">
+          <mxGeometry x="-0.5" y="10" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="600" y="500"/>
+              <mxPoint x="380" y="500"/>
+            </Array>
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-rm-te2" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=0;html=1;exitX=0.5;exitY=1;exitPerimeter=1;entryX=0.5;entryY=0;entryPerimeter=1;endArrow=classic;strokeColor=#d79b00;" edge="1" parent="1" source="resource-manager" target="task-executor-2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="600" y="500"/>
+              <mxPoint x="600" y="500"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-rm-ten" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=0;html=1;exitX=0.5;exitY=1;exitPerimeter=1;entryX=0.5;entryY=0;entryPerimeter=1;endArrow=classic;strokeColor=#d79b00;" edge="1" parent="1" source="resource-manager" target="task-executor-n">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="600" y="500"/>
+              <mxPoint x="820" y="500"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-te-slots" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=0;html=1;exitX=0.5;exitY=1;exitPerimeter=1;entryX=0.5;entryY=0;entryPerimeter=1;endArrow=classic;strokeColor=#d79b00;" edge="1" parent="1" source="task-executor-2" target="task-slots">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="600" y="640"/>
+              <mxPoint x="490" y="640"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-slots-state" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=0;html=1;exitX=1;exitY=0.5;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;endArrow=classic;strokeColor=#d79b00;" edge="1" parent="1" source="task-slots" target="state-backend">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge-checkpoint-storage" value="Save Checkpoint" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=0;html=1;exitX=0.5;exitY=1;exitPerimeter=1;entryX=0.5;entryY=0;entryPerimeter=1;endArrow=classic;strokeColor=#9673a6;labelBackgroundColor=#ffffff;fontSize=10;dashed=1;" edge="1" parent="1" source="checkpoint-coord" target="checkpoint-storage">
+          <mxGeometry x="-0.6" y="10" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="720" y="500"/>
+              <mxPoint x="200" y="500"/>
+              <mxPoint x="200" y="820"/>
+              <mxPoint x="380" y="820"/>
+            </Array>
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-state-store" value="Persist State" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=0;html=1;exitX=0.5;exitY=1;exitPerimeter=1;entryX=0.5;entryY=0;entryPerimeter=1;endArrow=classic;strokeColor=#9673a6;labelBackgroundColor=#ffffff;fontSize=10;" edge="1" parent="1" source="state-backend" target="state-store">
+          <mxGeometry x="-0.2" y="10" relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-te-external" value="Read/Write Data" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;rounded=0;html=1;exitX=0.5;exitY=1;exitPerimeter=1;entryX=0.5;entryY=0;entryPerimeter=1;endArrow=classic;strokeColor=#9673a6;labelBackgroundColor=#ffffff;fontSize=10;startArrow=classic;startFill=1;" edge="1" parent="1" source="task-executor-n" target="external-systems">
+          <mxGeometry x="-0.3" y="10" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="820" y="820"/>
+              <mxPoint x="820" y="820"/>
+            </Array>
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="graph-flow" value="&lt;b&gt;Data Flow:&lt;/b&gt;&lt;br&gt;StreamGraph&lt;br&gt;&amp;darr;&lt;br&gt;JobGraph&lt;br&gt;&amp;darr;&lt;br&gt;ExecutionGraph" style="text;html=1;strokeColor=#8E8E93;fillColor=#F2F2F7;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=11;fontFamily=Helvetica;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="40" y="200" width="180" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="rpc-note" value="&lt;b&gt;RPC Communication:&lt;/b&gt;&lt;br&gt;Gateway Pattern&lt;br&gt;(Akka-based)" style="text;html=1;strokeColor=#8E8E93;fillColor=#F2F2F7;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=11;fontFamily=Helvetica;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="40" y="360" width="180" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="deploy-note" value="&lt;b&gt;Deployment:&lt;/b&gt;&lt;br&gt;Standalone / YARN&lt;br&gt;Kubernetes / Docker" style="text;html=1;strokeColor=#8E8E93;fillColor=#F2F2F7;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=11;fontFamily=Helvetica;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="40" y="480" width="180" height="80" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
